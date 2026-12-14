@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northwest Bassmasters | Tournament Bass Club</title>
-<meta name="description" content="Northwest Bassmasters: club bass tournaments across Washington. Schedule, Angler of the Year standings, results and payouts.">
+<title>Northwest Bassmasters | Washington Bass Fishing Club &amp; Tournaments</title>
+<meta name="description" content="Northwest Bassmasters is a Washington bass fishing club for anglers who want to get better. Individual tournaments on Washington lakes, Angler of the Year standings, results, club records and how to join.">
+<link rel="canonical" href="https://northwestbassmasters.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Northwest Bassmasters">
+<meta property="og:title" content="Northwest Bassmasters | Washington Bass Fishing Club">
+<meta property="og:description" content="A Washington bass club for anglers who want to get better. Fish your own bag, win on any day, and learn from everyone at the weigh-in.">
+<meta property="og:url" content="https://northwestbassmasters.com/">
+<meta property="og:image" content="https://northwestbassmasters.com/images/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Northwest Bassmasters: Washington bass fishing club">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsOrganization","name":"Northwest Bassmasters","alternateName":"NW Bassmasters","url":"https://northwestbassmasters.com/","logo":"https://northwestbassmasters.com/icon.png","sport":"Bass fishing","description":"A Washington bass fishing club running individual tournaments on Washington lakes.","areaServed":{"@type":"State","name":"Washington"}}
+</script>
 <link rel="icon" href="icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bitter@5/700.css">
@@ -171,7 +185,16 @@ section.block{padding:84px 0 20px}
 .lake-stripe{position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--lake)}
 
 /* tables */
+[hidden]{display:none!important}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-hint{font-size:13px;font-weight:600;opacity:.65;text-align:right;margin:0 2px 6px}
+@media (max-width:600px){
+  .sched{gap:8px}
+  .ev{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;min-height:0;padding:12px 14px 12px 18px}
+  .ev .no{font-size:11px}.ev h3{font-size:17px}.ev .when{font-size:14px}
+  .ev .foot{grid-column:2;grid-row:1 / span 3;margin:0;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;font-size:13px;text-align:right}
+  .lake-stripe{top:10px;bottom:10px}
+}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
 th,td{padding:11px 10px;text-align:left;white-space:nowrap;border-bottom:1px solid #EFE7D8}
 thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700;background:var(--paper);position:sticky;top:0}
@@ -305,6 +328,26 @@ dialog::backdrop{background:rgba(15,30,25,.6)}
 .modal-body{padding:20px 22px 24px}
 .profile-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 @media (max-width:600px){.profile-stats{grid-template-columns:1fr 1fr}}
+.lake-hist{margin-top:16px;padding-top:14px;border-top:1px dashed var(--sand);font-size:14px;color:var(--ink-2);line-height:1.45}
+.lake-hist .lh-title{font:800 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--lake);margin-bottom:8px}
+.lake-hist ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.lake-hist b{color:var(--ink)}
+.lake-hist .lh-link{margin-top:8px;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--lake);text-decoration:underline;cursor:pointer}
+.share-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--sand);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font:700 13px var(--body);cursor:pointer;white-space:nowrap}
+.share-btn:hover{border-color:var(--driftwood)}
+.share-btn svg{width:15px;height:15px}
+.modal-head .share-btn{margin-left:auto;background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
+.modal-head .share-btn + .close{margin-left:8px}
+.res-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--evergreen);color:var(--bone);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:1000;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.career{margin-top:22px}
+.career h4{font:800 20px var(--display);margin:0 0 4px;color:var(--ink)}
+.career .muted{font-size:14px}
+.career .profile-stats{margin:12px 0}
+.career .stat.wide{grid-column:1 / -1}
+.career .profile-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){.career .profile-stats{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.modal-head .share-btn span{display:none}.modal-head .share-btn{padding:8px}}
 #lightbox{background:transparent;box-shadow:none;max-width:94vw;width:auto}
 #lightbox img{max-height:86vh;border-radius:12px;margin:auto}
 
@@ -396,6 +439,30 @@ footer small{display:block;margin-top:6px;color:#9DB0A6}
 .loader{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:60}
 .err{background:#FFF4E5;border:1px solid #F0C78A;color:#6B3F06;border-radius:12px;padding:14px 16px;margin:20px auto;max-width:1180px}
 .err label{color:var(--lake);text-decoration:underline;cursor:pointer;font-weight:700}
+@media (max-width:600px){
+  .anglers{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .angler{padding:10px;gap:8px}
+  .angler .avatar{width:36px;height:36px;font-size:14px}
+  .angler .n{font-size:14px;line-height:1.25}
+}
+@media (max-width:600px){
+  .records{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .rec{padding:14px 12px}
+  .rec .label{font-size:11px;letter-spacing:.08em;line-height:1.3}
+  .rec .value{font-size:21px;white-space:normal;margin:6px 0 3px}
+  .rec .who{font-size:14px;line-height:1.3}
+  .rec .where{font-size:12px;line-height:1.35}
+  .rec svg.bg{width:64px;height:64px;right:-10px;bottom:-10px}
+}
+@media (max-width:600px){
+  /* phones: a two-day weekend sits side by side; one-day events take the full row */
+  .sched{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ev.solo{grid-column:1 / -1}
+  .ev:not(.solo){display:block;padding:12px 12px 12px 16px}
+  .ev:not(.solo) h3{font-size:16px;line-height:1.2}
+  .ev:not(.solo) .when{font-size:13px}
+  .ev:not(.solo) .foot{margin-top:8px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:6px}
+}
 </style>
 </head>
 <body>
@@ -465,6 +532,7 @@ footer small{display:block;margin-top:6px;color:#9DB0A6}
       <div class="countdown" id="countdown"></div>
       <div class="fees" id="fees"></div>
       <div class="wx" id="wx"></div>
+      <div class="lake-hist" id="lake-hist" hidden></div>
       <div class="cal-row" id="cal-row"></div>
     </div>
   </div>
@@ -499,8 +567,8 @@ footer small{display:block;margin-top:6px;color:#9DB0A6}
 
 <section class="block" id="standings">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow">Angler of the Year</div><h2>AOY Standings</h2>
-      <p class="lede" id="aoy-sub"></p></div></div>
+    <div class="head res-head"><div><div class="eyebrow">Angler of the Year</div><h2>AOY Standings</h2>
+      <p class="lede" id="aoy-sub"></p></div><span id="aoy-share"></span></div>
     <div id="leader-banner"></div>
     <div class="card table-wrap"><table id="aoy-table"></table></div>
     <div class="card chart-card" id="race-card" hidden>
@@ -529,14 +597,14 @@ footer small{display:block;margin-top:6px;color:#9DB0A6}
 <section class="block" id="lunkers">
   <div class="wrap">
     <div class="head"><div><div class="eyebrow">Big fish</div><h2>Lunker List</h2>
-      <p class="lede">The season's ten biggest bass by species, from every day's weigh-in.</p></div></div>
+      <p class="lede">The season's five biggest largemouth and five biggest smallmouth, from every day's weigh-in.</p></div></div>
     <div class="lunker-grid" id="lunker-grid"></div>
   </div>
 </section>
 
 <section class="block band-dark band-start" id="numbers">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow">Season by the numbers</div><h2>On the Water</h2>
+    <div class="head"><div><div class="eyebrow">Season by the numbers</div><h2>Season Totals</h2>
       <p class="lede">Totals across every event held so far, from the club's WDFW summary.</p></div></div>
     <div class="numbers" id="numbers-grid"></div>
   </div>
@@ -669,9 +737,16 @@ function parse(wb){
     const ph = findRow(T, r => L(r[1]) === 'prize');
     if (ph >= 0) for (let i = ph + 1; i < T.length && !blank(T[i][1]); i++)
       ev.payouts.push({prize: T[i][1], amount: T[i][3], winner: T[i][5]});
-    const th = findRow(T, r => L(r[9]) === 'place' && L(r[10]) === 'angler a');
-    if (th >= 0) for (let i = th + 1; i < T.length; i++){ const r = T[i]; if (blank(r[10])) continue;
-      ev.teams.push({place:r[9], a:r[10], b:r[11], weight:r[12], won:r[13]}); }
+    // Team sections: "Option #1 Team Total" and "Option #2 Team Draw", each with a ranked list in J:M
+    ev.draws = [];
+    const heads = T.map((r, i) => L(r[9]) === 'place' && L(r[10]) === 'angler a' ? i : -1).filter(i => i >= 0);
+    heads.forEach((th, k) => {
+      const title = L((T[th - 1] || [])[0]) + ' ' + L((T[th - 2] || [])[0]);
+      const list = title.includes('draw') || (k === 1 && !title.includes('total')) ? ev.draws : ev.teams;
+      const end = heads[k + 1] ?? T.length;
+      for (let i = th + 1; i < end; i++){ const r = T[i]; if (blank(r[10]) || L(r[10]) === 'angler a') continue;
+        list.push({place:r[9], a:r[10], b:r[11], weight:r[12], won:r[13]}); }
+    });
     ev.rows = [];
     if (h >= 0) for (let i = h + 1; i < T.length; i++){ const r = T[i]; if (L(r[1]) === 'totals') break; if (blank(r[1])) continue;
       ev.rows.push({angler: r[1], wt: +r[16] || 0, bf: +r[17] || 0, species: String(r[12] || '').toUpperCase()}); }
@@ -754,6 +829,39 @@ function nextEvent(D){
   return D.events.find(e => !e.held && e.date && e.date.getTime() >= today) || null;
 }
 
+/* ---------- lake history: every club day at a lake, this season and past ones ---------- */
+const lakeKey = name => String(name || '').toLowerCase().replace(/\s*(#|no\.?)\s*\d+.*$/, '').replace(/\b(lake|reservoir|res)\b/g, '').replace(/[^a-z]/g, '');
+const tabNo = e => +(String(e.tab).match(/\d+/) || [0])[0];
+function allSeasons(){ return [DATA, ...PAST.map(p => p.D)].filter(Boolean); }
+function lakeVisits(name, exceptTab){
+  const k = lakeKey(name); if (!k) return [];
+  return allSeasons().flatMap(S => S.held.filter(e => lakeKey(e.name) === k && !(S === DATA && e.tab === exceptTab)).map(e => ({S, e})))
+    .sort((a, b) => b.S.year - a.S.year || tabNo(b.e) - tabNo(a.e));
+}
+const recorded = (e, angler, field, num) => { const r = e.results.find(x => x.angler === angler); const s = r && r[field] && /\d/.test(r[field]) ? wt(r[field]) : ''; return (s || fmtLb(num)).trim(); };
+function renderLakeHistory(n){
+  const box = $('#lake-hist');
+  const v = n ? lakeVisits(n.name, n.tab) : [];
+  if (!v.length){ box.hidden = true; box.innerHTML = ''; return; }
+  const latest = v[0], days = v.filter(x => x.S === latest.S && Math.abs(tabNo(x.e) - tabNo(latest.e)) <= 1 && lakeKey(x.e.name) === lakeKey(latest.e.name)).sort((a, b) => tabNo(a.e) - tabNo(b.e));
+  const lines = days.map(({e}, i) => {
+    const win = e.results.filter(r => +r.place === 1);
+    const big = (e.rows || []).reduce((m, r) => r.bf > (m ? m.bf : 0) ? r : m, null);
+    const lbl = days.length > 1 ? `Day ${i + 1}: ` : '';
+    const w = win.length ? `${lbl}<b>${win.map(r => esc(r.angler)).join(' &amp; ')}</b> won with <b>${esc(wt(win[0].weight)) || '—'}</b>` : `${lbl}No winner recorded`;
+    return `<li>${w}${big ? ` · big fish ${esc(recorded(e, big.angler, 'bigfish', big.bf))} (${esc(big.angler)})` : ''}</li>`;
+  });
+  const club = new Set(DATA.roster || []);
+  const rows = v.flatMap(({S, e}) => (e.rows || []).filter(r => !club.size || club.has(r.angler)).map(r => ({...r, e, S})));
+  const best = rows.reduce((m, r) => r.wt > (m ? m.wt : 0) ? r : m, null);
+  const when = latest.S === DATA ? 'Earlier this season' : `Last time here · ${latest.S.year}`;
+  const goto = latest.S === DATA ? `data-goto-ev="${latest.e.tab}"` : `data-arch-year="${latest.S.year}" data-arch-ev="${days[days.length - 1].e.tab}"`;
+  box.hidden = false;
+  box.innerHTML = `<div class="lh-title">${when}</div><ul>${lines.join('')}
+    ${best ? `<li>Club best here: <b>${esc(recorded(best.e, best.angler, 'weight', best.wt))}</b> by ${esc(best.angler)} (${best.S.year})${v.length > 1 ? ` · ${v.length} club days on this lake` : ''}</li>` : ''}</ul>
+    <button type="button" class="lh-link" ${goto}>See full results</button>`;
+}
+
 function renderHero(D){
   $('#season-label').textContent = `${D.club} · ${D.events.filter(e=>e.date).length} events`;
   const n = nextEvent(D);
@@ -779,6 +887,7 @@ function renderHero(D){
   $('#fees').innerHTML = f.map(x => `<span>${x}</span>`).join('');
   if (!blank(D.fee)) $('#nh-fee').textContent = `${money(D.fee)} a day (boater or non-boater), ${money(D.soloFee)} solo.`;
 
+  renderLakeHistory(n);
   const leader = D.held.length ? D.aoy[0] : null;
   const bf = splitBig(D.bigFish);
   const scheduled = D.events.filter(e => e.date).length;
@@ -800,7 +909,7 @@ function renderSchedule(D){
     const win = e.held ? e.results.find(r => +r.place === 1) : null;
     const isNext = n && n.tab === e.tab;
     const chip = e.held ? '<span class="chip final">Final</span>' : isNext ? '<span class="chip next">Next up</span>' : '<span class="chip">Upcoming</span>';
-    return `<div class="card ev ${e.held?'held':''} ${isNext?'is-next':''}" data-tab="${e.tab}" ${e.held?'tabindex="0" role="button"':''}>
+    return `<div class="card ev ${e.multi?'':'solo'} ${e.held?'held':''} ${isNext?'is-next':''}" data-tab="${e.tab}" ${e.held?'tabindex="0" role="button"':''}>
       <span class="lake-stripe"></span>
       <div class="no">Event ${i+1}${e.multi ? ` · <span class="daytag">Day ${e.day}</span>` : ''}</div><h3>${esc(String(e.name).replace(/\s*#\d+$/, ''))}</h3>
       <div class="when">${fmtDate(e.date, {weekday:'long', month:'short', day:'numeric'})}</div>
@@ -846,9 +955,10 @@ function renderAOY(D){
 function renderRace(D){
   const lines = (D.raceLines || []).filter(l => l.pts.some(v => v !== null));
   const card = $('#race-card');
-  if (!lines.length){ card.hidden = true; return; }
+  const lastIdx = lines.length ? Math.max(...lines.map(l => l.pts.reduce((m, v, i) => v !== null ? i : m, -1))) : -1;
+  // A race needs at least two events to draw a line; the standings table covers event 1.
+  if (lastIdx < 1){ card.hidden = true; return; }
   card.hidden = false;
-  const lastIdx = Math.max(...lines.map(l => l.pts.reduce((m, v, i) => v !== null ? i : m, -1)));
   const labels = D.raceEvents.slice(0, Math.max(lastIdx + 1, 2));
   const W = 900, H = 320, pad = {l:44, r:130, t:16, b:40};
   const max = Math.max(10, ...lines.flatMap(l => l.pts.filter(v => v !== null)));
@@ -915,6 +1025,30 @@ function spotlight(e){
     </div></div>`;
 }
 
+/* ---------- shareable links ---------- */
+const SHARE_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+const shareBtn = (hash, title) => `<button type="button" class="share-btn" data-share="${esc(hash)}" data-share-title="${esc(title)}" aria-label="Share a link to ${esc(title)}">${SHARE_ICO}<span>Share</span></button>`;
+function toast(msg){ const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+async function doShare(hash, title){
+  const url = location.href.split('#')[0] + '#' + hash;
+  if (navigator.share && matchMedia('(pointer:coarse)').matches){ try { await navigator.share({title: title + ' | Northwest Bassmasters', url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('Link copied. Paste it anywhere to share.'); }
+  catch (e) { history.replaceState(null, '', '#' + hash); toast('Copy the link from your address bar.'); }
+}
+function findAngler(slugText){
+  const names = new Set([...(DATA ? DATA.roster : []), ...allSeasons().flatMap(S => S.aoy.map(a => a.angler))]);
+  return [...names].find(n => slug(n) === slugText);
+}
+function followHash(){
+  const h = decodeURIComponent(location.hash.slice(1)); let m;
+  if ((m = h.match(/^angler-(.+)$/))){ const n = findAngler(m[1]); if (n) openProfile(n); }
+  else if (h === 'aoy' && !$('#standings').hidden){ $('#standings').scrollIntoView(); }
+  else if ((m = h.match(/^results-(T\d+)$/i)) && DATA.events.find(e => e.tab === m[1] && e.held)){ showEvent(m[1]); $('#results').scrollIntoView(); }
+  else if ((m = h.match(/^season-(\d{4})-aoy$/i)) && PAST.find(p => p.year === +m[1])){ archYear = +m[1]; archEv = null; renderArchive(); $('#archive').scrollIntoView(); }
+  else if ((m = h.match(/^season-(\d{4})(?:-(T\d+))?$/i)) && PAST.find(p => p.year === +m[1])){ archYear = +m[1]; archEv = m[2] || null; renderArchive(); $('#archive').scrollIntoView(); }
+}
+addEventListener('hashchange', () => { if (DATA) followHash(); });
+
 function showEvent(tab){
   const D = DATA, e = D.events.find(x => x.tab === tab); if (!e) return; currentEv = tab;
   document.querySelectorAll('#ev-tabs .ev-tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
@@ -926,19 +1060,20 @@ function eventResultsHTML(e, D){
     <td><button class="name-btn" data-angler="${esc(r.angler)}">${esc(r.angler)}</button><div class="muted" style="font-size:13px">${esc(r.entry)}</div></td>
     <td class="r num"><b>${esc(wt(r.weight)) || 'DNW'}</b></td><td class="r num">${esc(r.fish ?? '')}</td><td class="c num">${esc(r.smlm ?? '')}</td>
     <td class="r num">${esc(wt(r.bigfish))}</td><td class="r num">${esc(r.dead || '')}</td><td class="r"><span class="pts num" style="font-size:16px">${esc(r.points ?? '')}</span></td></tr>`).join('');
-  const pay = e.payouts.filter(p => !blank(p.winner)).map(p => `<li><span class="prize">${esc(p.prize)}</span><span class="who">${esc(p.winner) || '—'}</span></li>`).join('');
-  const teams = e.teams.slice(0, 5).map(t => `<li><span class="prize">${esc(t.place)}. ${esc(t.a)}${t.b ? ' &amp; ' + esc(t.b) : ''}</span><span class="who num">${esc(typeof t.weight === 'number' ? t.weight.toFixed(2) + ' lb' : wt(t.weight))}</span></li>`).join('');
+  const pay = e.payouts.filter(p => !blank(p.winner)).map(p => { const who = /team/i.test(p.prize) ? String(p.winner).replace(/\s*\/\s*/g, ' & ') : p.winner;
+    return `<li><span class="prize">${esc(p.prize)}</span><span class="who">${esc(who) || '—'}</span></li>`; }).join('');
+  const teamList = list => (list || []).filter(t => !blank(t.b) && !blank(t.weight)).slice(0, 5).map(t => `<li><span class="prize">${esc(t.place)}. ${esc(String(t.a).replace(/\s*\(SOLO\)$/i, ''))} &amp; ${esc(String(t.b).replace(/^drawn:\s*/i, ''))}</span><span class="who num">${esc(typeof t.weight === 'number' ? fmtLb(t.weight) : wt(t.weight))}</span></li>`).join('');
+  const teams = teamList(e.teams), draws = teamList(e.draws);
   const w = D.wdfw[e.tab] || {};
   const pct = typeof w.released === 'number' ? Math.round(w.released * 100) + '%' : '—';
   return spotlight(e) + `<div class="results-grid">
-    <div class="card"><div style="padding:18px 20px 6px">${e.multi ? `<div class="daytag">Day ${e.day} · scored on its own</div>` : ''}<h3 style="font-size:22px">${esc(e.name)}</h3><div class="muted">${e.date ? fmtDate(e.date, {weekday:'long', month:'long', day:'numeric', year:'numeric'}) : esc(D.year) + ' season'}</div></div>
+    <div class="card"><div class="res-head" style="padding:18px 20px 6px"><div>${e.multi ? `<div class="daytag">Day ${e.day} · scored on its own</div>` : ''}<h3 style="font-size:22px">${esc(e.name)}</h3><div class="muted">${e.date ? fmtDate(e.date, {weekday:'long', month:'long', day:'numeric', year:'numeric'}) : esc(D.year) + ' season'}</div></div>${shareBtn(D === DATA ? 'results-' + e.tab : 'season-' + D.year + '-' + e.tab, e.name + (D === DATA ? '' : ' (' + D.year + ')'))}</div>
       <div class="table-wrap"><table><thead><tr><th>Place</th><th>Angler</th><th class="r">Weight</th><th class="r">Fish</th><th class="c">SM / LM</th><th class="r">Big Fish</th><th class="r">Dead</th><th class="r">Pts</th></tr></thead><tbody>${rows}</tbody></table></div></div>
     <div style="display:grid;gap:16px">
       <div class="card panel"><h3>Event at a glance</h3><div class="mini-stats">
         <div><b class="num">${esc(w.fished ?? e.results.length)}</b><span>Anglers</span></div><div><b class="num">${esc(w.caught ?? '—')}</b><span>Fish caught</span></div>
         <div><b class="num">${esc(wt(w.weight)) || '—'}</b><span>Total weight</span></div><div><b class="num">${pct}</b><span>Released alive</span></div></div></div>
       ${pay ? `<div class="card panel"><h3>Awards</h3><ul class="payouts">${pay}</ul></div>` : ''}
-      ${teams ? `<div class="card panel"><h3>Team Total</h3><ul class="payouts">${teams}</ul></div>` : ''}
     </div></div>`;
 }
 
@@ -990,13 +1125,14 @@ function openProfile(name){
   const rows = evs.map(({e, r, won}) => `<tr><td>${esc(e.name)}</td><td class="c">${r ? `<span class="rank ${+r.place<=3?'r'+(+r.place):''}">${esc(r.place)}</span>` : '<span class="muted">DNF</span>'}</td>
     <td class="r num">${r ? esc(wt(r.weight)) || 'DNW' : ''}</td><td class="r num">${r ? esc(r.fish ?? '') : ''}</td><td class="r num">${r ? esc(wt(r.bigfish)) : ''}</td>
     <td class="r num">${r ? esc(r.points ?? '') : ''}</td></tr>`).join('');
+  const career = careerHTML(name);
   const dlg = $('#profile');
   dlg.innerHTML = `<div class="modal-head">${avatarHTML(name)}<div><h3>${esc(name)}</h3>
       <div style="color:#CFD9D3;font-size:15px">${D.held.length && a.rank ? `AOY #${a.rank} · ${a.pts} pts${race.status ? ' · ' + esc(race.status) : ''}` : 'Club angler'}</div></div>
-      <button class="close" aria-label="Close">×</button></div>
+      ${shareBtn('angler-' + slug(name), name)}<button class="close" aria-label="Close">×</button></div>
     <div class="modal-body">
       ${bioHTML(name)}
-      <div class="profile-stats">
+      ${!evs.length && career ? `<p class="muted" style="margin:0 0 4px">${esc(D.year)} season stats start after the first tournament${D.events[0] && D.events[0].date ? ' on ' + fmtDate(D.events[0].date, {month:'long', day:'numeric'}) : ''}.</p>` : `<div class="profile-stats">
         <div class="stat"><div class="label">Events</div><div class="value num">${fished.length}</div></div>
         <div class="stat"><div class="label">Wins / Top 3</div><div class="value num">${wins} / ${top3}</div></div>
         <div class="stat"><div class="label">Best finish</div><div class="value num">${best ? ordinal(best) : '—'}</div></div>
@@ -1005,12 +1141,50 @@ function openProfile(name){
         <div class="stat"><div class="label">Big fish</div><div class="value num" style="font-size:20px">${esc(wt(a.bf)) || '—'}</div></div>
         <div class="stat"><div class="label">Max possible</div><div class="value num">${esc(race.max ?? '—')}</div></div>
         <div class="stat"><div class="label">Projected</div><div class="value num">${esc(race.proj ?? '—')}</div></div>
-      </div>
-      ${evs.length ? `<div class="table-wrap card"><table><thead><tr><th>Event</th><th class="c">Place</th><th class="r">Weight</th><th class="r">Fish</th><th class="r">Big Fish</th><th class="r">Pts</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      </div>`}
+      ${!evs.length && career ? '' : evs.length ? `<div class="table-wrap card"><table><thead><tr><th>Event</th><th class="c">Place</th><th class="r">Weight</th><th class="r">Fish</th><th class="r">Big Fish</th><th class="r">Pts</th></tr></thead><tbody>${rows}</tbody></table></div>`
         : `<div class="card empty">${emptyFish}<div>Season stats show up here after the first tournament.</div></div>`}
+      ${career}
     </div>`;
   dlg.querySelector('.close').onclick = () => dlg.close();
   dlg.showModal();
+}
+
+/* ---------- career: every season this angler fished, from the archive ---------- */
+const fmtTot = x => { const oz = Math.round(x * 16); return `${Math.floor(oz / 16).toLocaleString()} lb ${oz % 16} oz`; };
+function careerHTML(name){
+  const seasons = allSeasons().filter(S => S.held.length).sort((a, b) => b.year - a.year);
+  const per = seasons.map(S => {
+    const res = S.held.map(e => ({e, r: e.results.find(x => x.angler === name)})).filter(x => x.r && (+x.r.place || x.r.weight));
+    const rows = S.held.flatMap(e => (e.rows || []).filter(r => r.angler === name).map(r => ({...r, e, S})));
+    if (!res.length && !rows.length) return null;
+    const a = S.aoy.find(x => x.angler === name) || {};
+    const places = res.map(x => +x.r.place).filter(n => n > 0);
+    const big = rows.reduce((m, r) => r.bf > (m ? m.bf : 0) ? r : m, null);
+    const bag = rows.reduce((m, r) => r.wt > (m ? m.wt : 0) ? r : m, null);
+    return {S, a, places, weight: rows.reduce((x, r) => x + (+r.wt || 0), 0), days: res.length, wins: places.filter(p => p === 1).length, top3: places.filter(p => p <= 3).length, best: places.length ? Math.min(...places) : null, big, bag, field: S.aoy.filter(x => +x.fished > 0).length || S.aoy.length};
+  }).filter(Boolean);
+  if (!per.length || (per.length === 1 && per[0].S === DATA)) return '';
+  const sum = k => per.reduce((x, p) => x + p[k], 0);
+  const titles = per.filter(p => p.S.complete && +p.a.rank === 1).length;
+  const maxOf = k => per.map(p => p[k]).filter(Boolean).reduce((m, r) => (k === 'big' ? r.bf > (m ? m.bf : 0) : r.wt > (m ? m.wt : 0)) ? r : m, null);
+  const big = maxOf('big'), bag = maxOf('bag');
+  const first = per[per.length - 1].S.year;
+  const rows = per.map(p => `<tr><td><b>${p.S.year}</b>${p.S === DATA ? ' <span class="muted">(so far)</span>' : ''}</td>
+    <td class="c">${p.a.rank ? `<span class="rank ${+p.a.rank <= 3 ? 'r' + (+p.a.rank) : ''}">${esc(p.a.rank)}</span>` : '—'}</td>
+    <td class="r num">${esc(p.a.pts ?? '')}</td><td class="r num">${p.days}</td><td class="r num">${p.wins}</td><td class="r num">${p.best ? ordinal(p.best) : '—'}</td>
+    <td class="r num">${p.weight ? esc(fmtTot(p.weight)) : '—'}</td><td class="r num">${p.bag ? esc(recorded(p.bag.e, name, 'weight', p.bag.wt)) : '—'}</td><td class="r num">${p.big ? esc(recorded(p.big.e, name, 'bigfish', p.big.bf)) : '—'}</td></tr>`).join('');
+  return `<div class="career"><h4>Career with the club</h4><div class="muted">${per.length} season${per.length > 1 ? 's' : ''} since ${first}</div>
+    <div class="profile-stats">
+      <div class="stat wide"><div class="label">Career weight</div><div class="value num">${(() => { const w = per.reduce((x, p) => x + p.weight, 0); return w ? esc(fmtTot(w)) : '—'; })()}</div><div class="sub">Every club day combined</div></div>
+      <div class="stat"><div class="label">Wins / Top 3 / Fished</div><div class="value num">${sum('wins')} / ${sum('top3')} / ${sum('days')}</div></div>
+      <div class="stat"><div class="label">Avg finish</div><div class="value num">${(() => { const all = per.flatMap(p => p.places); return all.length ? ordinal(Math.round(all.reduce((x, y) => x + y, 0) / all.length)) : '—'; })()}</div></div>
+      <div class="stat"><div class="label">AOY titles</div><div class="value num">${titles}</div></div>
+      <div class="stat"><div class="label">Best AOY finish</div><div class="value num">${(() => { const r = per.filter(p => p.S.complete && +p.a.rank).map(p => +p.a.rank); return r.length ? ordinal(Math.min(...r)) : '—'; })()}</div></div>
+      <div class="stat"><div class="label">Best bag</div><div class="value num" style="font-size:20px">${bag ? esc(recorded(bag.e, name, 'weight', bag.wt)) : '—'}</div>${bag ? `<div class="sub">${esc(bag.e.name)}, ${bag.S.year}</div>` : ''}</div>
+      <div class="stat"><div class="label">Biggest fish</div><div class="value num" style="font-size:20px">${big ? esc(recorded(big.e, name, 'bigfish', big.bf)) : '—'}</div>${big ? `<div class="sub">${esc(big.species || '')} · ${esc(big.e.name)}, ${big.S.year}</div>` : ''}</div>
+    </div>
+    <div class="table-wrap card"><table><thead><tr><th>Season</th><th class="c">AOY</th><th class="r">Pts</th><th class="r">Days</th><th class="r">Wins</th><th class="r">Best</th><th class="r">Weight</th><th class="r">Best bag</th><th class="r">Big fish</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
 function renderRules(D){
@@ -1087,15 +1261,15 @@ function parseClub(wb){
   return C;
 }
 const DEFAULT_PHOTOS = [
-  ['blast-off.jpg', 'Blast-off'], ['tyler-celli-smallmouth.jpg', 'Tyler Celli with a pair of smallmouth'],
+  ['blast-off.jpg', 'Blast-off'], ['sunrise-front-deck.jpg', 'Sunrise from the front deck'], ['tyler-celli-smallmouth.jpg', 'Tyler Celli with a pair of smallmouth'],
   ['steve-clear-smallmouth.jpg', 'Steve Clear with a smallmouth'], ['ryan-crowther-smallmouth.jpg', 'Ryan Crowther doubling up on smallmouth'],
-  ['john-ramsey-largemouth.jpg', 'John Ramsey with a big largemouth'], ['dennis-fischer-smallmouth.jpg', 'Dennis Fischer with a chunky smallmouth'],
+  ['john-ramsey-largemouth.jpg', 'John Ramsey with a big largemouth'], ['dennis-fischer-smallmouth.jpg', 'Dennis Fischer with a chunky smallmouth'], ['largemouth-throwback.jpg', 'Throwback: a big west-side largemouth'], ['two-largemouth.jpg', 'A pair of largemouth'], ['smoky-morning-raft-up.jpg', 'Rafting up on a smoky morning'], ['tules-raft-up.jpg', 'Boats gathered by the tules under basalt cliffs'], ['morning-meeting.jpg', 'Morning meeting before take-off'], ['launch-lineup.jpg', 'Lining up for take-off on a smoky morning'], ['boats-gathering.jpg', 'Boats gathering before the start'], ['camp-cookout.jpg', 'Cookout at camp'], ['camp-circle.jpg', 'Hanging out at camp after a day on the water'], ['sunrise-run.jpg', 'Running at sunrise'], ['smoky-smallmouth.jpg', 'A smallmouth on a smoky day'], ['camp-dinner.jpg', 'Dinner at camp'], ['young-angler-largemouth.jpg', 'A young angler with a big largemouth'], ['bluebird-largemouth.jpg', 'Largemouth on a bluebird day'], ['tules-largemouth.jpg', 'Largemouth from the tules'], ['bonus-rainbow.jpg', 'A bonus rainbow trout'], ['bonus-walleye.jpg', 'A bonus walleye'], ['hazy-largemouth.jpg', 'Largemouth on a hazy morning'], ['raft-up-cliffs.jpg', 'Rafted up under the cliffs'], ['smallmouth-pair.jpg', 'A pair of smallmouth'], ['crankbait-largemouth.jpg', 'Largemouth on a crankbait'], ['big-sky-raft-up.jpg', 'Raft-up under a big sky'], ['sunrise-dock.jpg', 'Sunrise at the dock'], ['first-light-buddy.jpg', 'First light with a fishing buddy'], ['spring-raft-up.jpg', 'Spring raft-up'], ['heading-out.jpg', 'Heading out at first light'], ['beached-by-rocks.jpg', 'Beached by the rocks'], ['big-walleye.jpg', 'A big walleye'], ['two-big-smallmouth.jpg', 'Two big smallmouth'], ['two-anglers.jpg', 'Two club anglers at the launch'], ['trailer-meeting.jpg', 'Club meeting at the trailers'], ['grill-master.jpg', 'Grill master in the club apron'], ['culling-smallmouth.jpg', 'Culling a pair of smallmouth'], ['canyon-run.jpg', 'Running down the canyon'], ['dawn-silhouette.jpg', 'Silhouette at dawn'], ['boat-dog.jpg', 'The boat dog'], ['smallmouth-double.jpg', 'A smallmouth double'], ['thumbs-up.jpg', 'Thumbs up from the Stratos'],
   ['canyon-two-anglers.jpg', 'Working the bluff walls'], ['first-trophy-2023.jpg', 'First tournament, first big fish trophy'],
   ['lake-boat-pnw.jpg', 'A misty west-side morning'], ['canyon-boat.jpg', 'Casting the rocky shoreline'], ['smallmouth-rain.jpg', 'Rain gear and a good smallie']];
 function renderPhotos(){
   const list = (CLUB.photos && CLUB.photos.length) ? CLUB.photos : DEFAULT_PHOTOS.map(([f, c]) => ({file: f, caption: c}));
-  $('#pb-track').innerHTML = list.map(p => { const src = /[\/:]/.test(p.file) ? p.file : 'images/' + p.file;
-    return `<button type="button" data-src="${esc(src)}"><img src="${esc(src)}" alt="${esc(p.caption || 'Club photo')}" onerror="this.parentNode.remove()">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</button>`; }).join('');
+  $('#pb-track').innerHTML = list.map((p, i) => { const src = /[\/:]/.test(p.file) ? p.file : 'images/' + p.file;
+    return `<button type="button" data-src="${esc(src)}"><img src="${esc(src)}" alt="${esc(p.caption || 'Club photo')}"${i > 5 ? ' loading="lazy"' : ''} onerror="this.parentNode.remove()">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</button>`; }).join('');
 }
 
 const setting = k => { const v = CLUB.settings[k]; return blank(v) ? '' : String(v).trim(); };
@@ -1106,10 +1280,10 @@ function avatarHTML(n){
   return `<span class="avatar"><img src="${esc(photoSrc(n))}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(initials(n))}'))"></span>`;
 }
 function bioHTML(n){
-  const b = bioOf(n); const rows = [['Hometown', b.home], ['Home lake', b.lake], ['Go-to technique', b.tech], ['Favorite bait', b.bait], ['Boat', b.boat], ['Fishing since', b.since]].filter(r => !blank(r[1]));
-  if (!rows.length && !b.bio) return '';
+  const b = bioOf(n); const rows = [['Hometown', b.home], ['Home lake', b.lake], ['Go-to technique', b.tech], ['Favorite bait', b.bait], ['Boat', b.boat]].filter(r => !blank(r[1]));
+  if (!rows.length) return '';
   return `<div class="bio"><img src="${esc(photoSrc(n))}" alt="${esc(n)}" onerror="this.remove()">
-    <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${b.bio ? `<p>${esc(b.bio)}</p>` : ''}</div>`;
+    <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`;
 }
 const fmtLb = x => { if (!(x > 0)) return ''; let lb = Math.floor(x), oz = Math.round((x - lb) * 16 * 10) / 10; if (oz >= 16){ lb++; oz = 0; } return `${lb} lb ${oz} oz`; };
 const species = s => s === 'LM' ? 'Largemouth' : s === 'SM' ? 'Smallmouth' : 'Bass';
@@ -1117,7 +1291,7 @@ const species = s => s === 'LM' ? 'Largemouth' : s === 'SM' ? 'Smallmouth' : 'Ba
 /* ================= lunker list ================= */
 function renderLunkers(D){
   const all = D.held.flatMap(e => e.rows.filter(r => r.bf > 0).map(r => ({...r, e})));
-  const box = (sp, color) => { const list = all.filter(r => r.species === sp).sort((a, b) => b.bf - a.bf).slice(0, 10);
+  const box = (sp, color) => { const list = all.filter(r => r.species === sp).sort((a, b) => b.bf - a.bf).slice(0, 5);
     return `<div class="card"><h3><i style="background:${color}"></i>${species(sp)}</h3>${list.length ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Angler</th><th class="r">Weight</th><th>Caught at</th></tr></thead><tbody>${
       list.map((r, i) => `<tr><td><span class="rank ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</span></td><td><button class="name-btn" data-angler="${esc(r.angler)}">${esc(r.angler)}</button></td>
         <td class="r"><span class="lw">${fmtLb(r.bf)}</span></td><td class="muted">${esc(r.e.name)}<br><small>${fmtDate(r.e.date, {month:'short', day:'numeric'})}</small></td></tr>`).join('')}</tbody></table></div>`
@@ -1129,12 +1303,14 @@ function renderLunkers(D){
 const trophy = '<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="#16352B" stroke-width="1.6"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>';
 function renderRecords(D){
   const seasons = [D, ...PAST.map(p => p.D)].sort((a, b) => b.year - a.year);
-  const rows = seasons.flatMap(S => S.held.flatMap(e => e.rows.map(r => ({...r, e, year: S.year}))));
+  // Club records count only anglers on the current roster; everyone stays in Past Seasons.
+  const club = new Set(D.roster || []), onRoster = n => !club.size || club.has(n);
+  const rows = seasons.flatMap(S => S.held.flatMap(e => e.rows.filter(r => onRoster(r.angler)).map(r => ({...r, e, year: S.year}))));
   const maxBy = (arr, f) => arr.reduce((m, x) => f(x) > (m ? f(m) : 0) ? x : m, null);
   const lm = maxBy(rows.filter(r => r.species === 'LM'), r => r.bf), sm = maxBy(rows.filter(r => r.species === 'SM'), r => r.bf), bag = maxBy(rows, r => r.wt);
-  const count = (f) => { const m = {}; seasons.forEach(S => S.held.forEach(e => e.results.forEach(r => { if (f(r)) m[r.angler] = (m[r.angler] || 0) + 1; }))); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const count = (f) => { const m = {}; seasons.forEach(S => S.held.forEach(e => e.results.forEach(r => { if (onRoster(r.angler) && f(r)) m[r.angler] = (m[r.angler] || 0) + 1; }))); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
   const wins = count(r => +r.place === 1), days = count(r => true);
-  const titles = {}; seasons.filter(S => S.complete && S.aoy[0]).forEach(S => { const n = S.aoy[0].angler; titles[n] = (titles[n] || 0) + 1; });
+  const titles = {}; seasons.filter(S => S.complete && S.aoy[0] && onRoster(S.aoy[0].angler)).forEach(S => { const n = S.aoy[0].angler; titles[n] = (titles[n] || 0) + 1; });
   const topT = Object.entries(titles).sort((a, b) => b[1] - a[1]);
   const tie = (list) => { if (!list.length) return ['', 0]; const top = list.filter(x => x[1] === list[0][1]).map(x => x[0]); return [top.join(', '), list[0][1]]; };
   const card = (label, value, who, where) => `<div class="card rec">${trophy}<div class="label">${label}</div><div class="value num">${value || '—'}</div><div class="who">${who ? who : '<span class="muted">Waiting on the first one</span>'}</div><div class="where">${where || ''}</div></div>`;
@@ -1152,7 +1328,7 @@ function renderRecords(D){
   ].join('');
   const played = seasons.filter(S => S.held.length);
   const first = (played.length ? played : seasons)[(played.length ? played : seasons).length - 1].year;
-  $('#records-sub').textContent = played.length > 1 ? `All-time bests across ${played.length} seasons (${first}–${played[0].year}).` : `Club bests since ${first}. They grow every season.`;
+  $('#records-sub').textContent = played.length > 1 ? `All-time bests by current members across ${played.length} seasons (${first}–${played[0].year}).` : `Club bests since ${first}. They grow every season.`;
   $('#seasons-table').innerHTML = `<thead><tr><th>Season</th><th>Angler of the Year</th><th class="r">Pts</th><th>Season big fish</th><th class="r">Days held</th><th class="r">Anglers</th></tr></thead><tbody>${
     seasons.map(S => { const champ = S.held.length ? S.aoy[0] : null; const bf = splitBig(S.bigFish);
       return `<tr><td>${S === D ? `<b>${S.year}</b>` : `<button class="name-btn" data-arch-year="${S.year}"><b>${S.year}</b></button>`}${S.complete ? '' : ' <span class="status">In progress</span>'}</td>
@@ -1285,7 +1461,7 @@ function renderArchive(){
       <svg class="trophy" viewBox="0 0 24 24" fill="none" stroke="#D98A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
       <div><div style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#CFD9D3">${S.year} Angler of the Year</div><b>${esc(champ.angler)}</b></div>
       <div class="meta"><div>AOY points<strong>${esc(champ.pts)}</strong></div>${bf.w ? `<div>Season big fish<strong>${esc(wt(bf.w))} · ${esc(bf.who)}</strong></div>` : ''}${bb.w ? `<div>Big bag<strong>${esc(wt(bb.w))} · ${esc(bb.who)}</strong></div>` : ''}</div></div>` : ''}
-    <div class="arch-sub"><h3>Final standings</h3><span class="muted" style="font-size:14px">Best ${esc(S.bestCount ?? 8)} days count. <s class="drop">Crossed-out</s> days were dropped.</span></div>
+    <div class="arch-sub" id="arch-standings"><h3>${S.complete ? 'Final standings' : 'Standings'}</h3><span class="muted" style="font-size:14px">Best ${esc(S.bestCount ?? 8)} days count. <s class="drop">Crossed-out</s> days were dropped.</span><span style="margin-left:auto">${shareBtn('season-' + S.year + '-aoy', S.year + ' AOY Standings')}</span></div>
     <div class="card table-wrap"><table><thead><tr><th class="sticky-col">Rank</th><th class="sticky-col" style="left:54px">Angler</th><th class="r">AOY Pts</th><th class="r">Back</th>
       ${S.evCols.map(c => `<th class="c" title="${esc(c.name)}">${esc(String(c.name).replace(/^.*?#\s*(\d+)$/, '#$1'))}</th>`).join('')}
       <th class="r">Fished</th><th class="r">Season Wt</th><th class="r">Big Fish</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -1294,11 +1470,36 @@ function renderArchive(){
     ${ev ? eventResultsHTML(ev, S) : ''}`;
 }
 
+/* Off-season: until the first weigh-in, hide this season's empty sections and bring Records and Past Seasons up. */
+function layoutForSeason(D){
+  $('#aoy-share').innerHTML = shareBtn('aoy', D.year + ' AOY Standings');
+  const pre = !D.events.some(e => e.held);
+  ['standings', 'results', 'lunkers', 'numbers'].forEach(id => {
+    $('#' + id).hidden = pre;
+    document.querySelectorAll(`a[href="#${id}"]`).forEach(a => a.hidden = pre);
+  });
+  const rec = $('#records'), arc = $('#archive');
+  if (pre){ $('#schedule').after(rec, arc); rec.classList.add('band-start'); }
+  else { $('#anglers').before(rec, arc); rec.classList.remove('band-start'); }
+}
+/* Phones: tell people when a table scrolls sideways. */
+function markScrollers(){
+  document.querySelectorAll('.table-wrap').forEach(w => {
+    const need = w.scrollWidth > w.clientWidth + 4, h = w.previousElementSibling, has = h && h.classList.contains('scroll-hint');
+    if (need && !has) w.insertAdjacentHTML('beforebegin', '<div class="scroll-hint">Swipe to see more &rarr;</div>');
+    else if (!need && has) h.remove();
+  });
+}
+let _msq = 0; const queueMark = () => { if (!_msq) _msq = requestAnimationFrame(() => { _msq = 0; markScrollers(); }); };
+new MutationObserver(queueMark).observe(document.body, {childList: true, subtree: true});
+addEventListener('resize', queueMark);
+
 function renderAll(D, sourceDate){
   DATA = D;
+  layoutForSeason(D);
   renderHero(D); renderSchedule(D); renderAOY(D); renderResultsTabs(D); renderNumbers(D); renderAnglers(D); renderRules(D); renderLunkers(D); renderRecords(D); renderJoin(D); renderPhotos(); renderArchive(); renderCalendar(D); renderForecast(D);
   const when = sourceDate || D.modified;
-  $('#updated').textContent = when ? 'Last updated ' + new Date(when).toLocaleString('en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'}) : 'Data loaded';
+  $('#updated').textContent = when ? 'Last updated ' + new Date(when).toLocaleString('en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'}) : '';
 }
 
 /* ---------------- load ---------------- */
@@ -1327,6 +1528,7 @@ async function load(){
     await window._extras;
     renderAll(D, modified);
     $('#error-slot').innerHTML = '';
+    if (!window._followed){ window._followed = true; followHash(); }
   } catch (err) {
     console.error(err);
     $('#error-slot').innerHTML = `<div class="err">Couldn't load <b>${esc(DATA_FILE)}</b> (${esc(err.message)}). If you opened this page straight from your computer, browsers block that. <label>Open the workbook here<input type="file" accept=".xlsx" hidden id="pick"></label> to preview it.</div>`;
@@ -1337,6 +1539,8 @@ async function load(){
 
 /* ---------------- interactions ---------------- */
 document.addEventListener('click', e => {
+  const sh = e.target.closest('[data-share]'); if (sh){ doShare(sh.dataset.share, sh.dataset.shareTitle); return; }
+  const ge = e.target.closest('[data-goto-ev]'); if (ge && DATA){ showEvent(ge.dataset.gotoEv); $('#results').scrollIntoView({behavior: 'smooth'}); }
   const b = e.target.closest('[data-angler]'); if (b && DATA) openProfile(b.dataset.angler);
   if (e.target.closest('[data-ics]') || e.target.closest('#ics-all')) { if (DATA) downloadICS(); }
   const ay = e.target.closest('[data-arch-year]'); if (ay){ archYear = +ay.dataset.archYear; archEv = null; renderArchive(); if (!ay.classList.contains('arch-year')) $('#archive').scrollIntoView({behavior: 'smooth'}); }
@@ -1346,6 +1550,7 @@ document.addEventListener('click', e => {
 });
 $('#lightbox').addEventListener('click', () => $('#lightbox').close());
 $('#profile').addEventListener('click', e => { if (e.target.id === 'profile') e.target.close(); });
+$('#profile').addEventListener('close', () => { if (/^#angler-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
 const mb = $('.menu-btn'); mb.onclick = () => { const o = $('#nav').classList.toggle('open'); mb.setAttribute('aria-expanded', o); };
 document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => $('#nav').classList.remove('open')));
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
