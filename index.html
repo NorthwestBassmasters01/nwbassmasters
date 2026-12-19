@@ -463,6 +463,42 @@ footer small{display:block;margin-top:6px;color:#9DB0A6}
   .ev:not(.solo) .when{font-size:13px}
   .ev:not(.solo) .foot{margin-top:8px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:6px}
 }
+.hall-one{max-width:760px;margin-bottom:8px}
+.hall-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.hall-top{background:var(--evergreen);color:var(--bone);padding:18px 20px;display:flex;align-items:center;gap:16px;position:relative}
+.hall-top .yr{position:absolute;top:12px;right:18px;font:800 30px/1 var(--display);color:var(--amber)}
+.hall-top .avatar{width:72px;height:72px;font-size:24px;border:3px solid var(--amber);background:var(--pine)}
+.hall-top .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#CFD9D3;font-weight:700}
+.hall-top .name-btn{color:var(--bone);font:800 22px/1.15 var(--display);text-align:left}
+.hall-top .pts{font-size:14px;color:#CFD9D3;margin-top:2px}
+.hall-top .pts .big{font:800 20px var(--display);color:var(--bone)}
+.hall-top .pts .of{font-weight:700;color:#CFD9D3}
+.hall-podium{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid var(--mist);flex-wrap:wrap;font-size:15px}
+.hall-podium span.m{font-weight:800;color:var(--amber-ink);margin-right:4px}
+.hall-podium > div{flex:1 1 160px}
+.hall-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.hall-stats > div{padding:12px 14px 16px 20px;border-right:1px solid var(--mist)}
+.hall-stats > div:last-child{border-right:0}
+.hall-stats .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.hall-stats .v{font:800 17px/1.2 var(--display);color:var(--evergreen);margin:4px 0 2px}
+.hall-stats .w{font-size:14px;color:var(--ink-2)}
+@media (max-width:520px){.hall-top{padding:16px;gap:12px}.hall-top .yr{font-size:20px;top:10px;right:14px}.hall-top .avatar{width:56px;height:56px;font-size:19px}.hall-top .name-btn{font-size:19px}.hall-podium{padding:10px 16px}.hall-stats > div{padding:10px 8px 12px 12px}.hall-stats .k{font-size:11px;letter-spacing:.04em}.hall-stats .v{font-size:15px}.hall-stats .w{font-size:13px}}
+.improved{padding:14px 18px;margin:0 0 16px;max-width:760px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.improved .imp-head{margin-bottom:0}
+.improved .imp-list{flex:1 1 260px}
+.imp-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.imp-head svg{width:30px;height:30px;flex:none}
+.imp-head h3{margin:0;font:800 19px/1.2 var(--display);color:var(--evergreen)}
+.imp-head .muted{font-size:14px}
+.imp-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.imp{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--bone)}
+.imp.top{background:#F6E7D2}
+.imp .avatar{width:40px;height:40px;font-size:14px}
+.imp .name-btn{font-weight:700;text-align:left}
+.imp-move{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.imp-move b{color:var(--evergreen)}
+.imp-up{color:#2E7D32;font-weight:700;margin-left:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
@@ -571,12 +607,6 @@ footer small{display:block;margin-top:6px;color:#9DB0A6}
       <p class="lede" id="aoy-sub"></p></div><span id="aoy-share"></span></div>
     <div id="leader-banner"></div>
     <div class="card table-wrap"><table id="aoy-table"></table></div>
-    <div class="card chart-card" id="race-card" hidden>
-      <h3>The race for AOY</h3>
-      <div class="muted" style="font-size:14px">Running points for the top 5 after each event</div>
-      <div class="legend" id="race-legend"></div>
-      <div class="chart" id="race-chart"><div class="tip" id="race-tip"></div></div>
-    </div>
   </div>
 </section>
 
@@ -588,11 +618,7 @@ footer small{display:block;margin-top:6px;color:#9DB0A6}
   </div>
 </section>
 
-<section class="photo-band" id="gallery" aria-label="Club photos">
-  <div class="wrap pb-head"><div><div class="eyebrow">From the boat</div><h2>On the Water with the Club</h2></div>
-    <div class="pb-nav"><button type="button" class="pb-btn" data-dir="-1" aria-label="Previous photos">&lsaquo;</button><button type="button" class="pb-btn" data-dir="1" aria-label="Next photos">&rsaquo;</button></div></div>
-  <div class="pb-track" id="pb-track"></div>
-</section>
+
 
 <section class="block" id="lunkers">
   <div class="wrap">
@@ -602,7 +628,7 @@ footer small{display:block;margin-top:6px;color:#9DB0A6}
   </div>
 </section>
 
-<section class="block band-dark band-start" id="numbers">
+<section class="block band-dark band-start band-end" id="numbers">
   <div class="wrap">
     <div class="head"><div><div class="eyebrow">Season by the numbers</div><h2>Season Totals</h2>
       <p class="lede">Totals across every event held so far, from the club's WDFW summary.</p></div></div>
@@ -610,7 +636,13 @@ footer small{display:block;margin-top:6px;color:#9DB0A6}
   </div>
 </section>
 
-<section class="block band-dark band-end" id="records">
+<section class="photo-band" id="gallery" aria-label="Club photos">
+  <div class="wrap pb-head"><div><div class="eyebrow">From the boat</div><h2>On the Water with the Club</h2></div>
+    <div class="pb-nav"><button type="button" class="pb-btn" data-dir="-1" aria-label="Previous photos">&lsaquo;</button><button type="button" class="pb-btn" data-dir="1" aria-label="Next photos">&rsaquo;</button></div></div>
+  <div class="pb-track" id="pb-track"></div>
+</section>
+
+<section class="block band-dark band-start band-end" id="records">
   <div class="wrap">
     <div class="head"><div><div class="eyebrow">Club history</div><h2>Club Records</h2>
       <p class="lede" id="records-sub"></p></div></div>
@@ -932,6 +964,7 @@ function renderAOY(D){
       <svg class="trophy" viewBox="0 0 24 24" fill="none" stroke="#D98A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
       <div><div style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#CFD9D3">${esc(/clinch|win/i.test(D.leaderText) ? D.leaderText : 'Current AOY leader')}</div><b>${esc(leader.angler)}</b></div>
       <div class="meta"><div>AOY points<strong>${leader.pts}</strong></div>${D.bigFish?`<div>Season big fish<strong>${esc(wt(D.bigFish))}</strong></div>`:''}${D.bigBag?`<div>Big bag<strong>${esc(wt(D.bigBag))}</strong></div>`:''}</div></div>` : '';
+  $('#leader-banner').insertAdjacentHTML('beforeend', improvedHTML(D));
   const heldIdx = new Set(D.events.map((e, i) => e.held ? i : -1));
   const evHead = D.evCols.map((c, i) => D.events[i] && !D.events[i].date && !D.events[i].held ? '' :
     `<th class="c" title="${esc(c.name)}">${esc(String(c.name).replace(/^(.*?)\s*#(\d+)$/, (m, a, n) => '#' + n))}</th>`).join('');
@@ -949,7 +982,6 @@ function renderAOY(D){
   }).join('');
   $('#aoy-table').innerHTML = `<thead><tr><th class="sticky-col">Rank</th><th class="sticky-col" style="left:54px">Angler</th><th class="r">AOY Pts</th><th class="r">Back</th>${evHead}
     <th class="r">Fished</th><th class="r">Season Wt</th><th class="r">Big Fish</th><th class="r" title="Max points still possible">Max</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`;
-  renderRace(D);
 }
 
 function renderRace(D){
@@ -1244,7 +1276,7 @@ function parseClub(wb){
   const A = grid(wb, 'Anglers');
   const ah = findRow(A, r => L(r[0]) === 'angler');
   if (ah >= 0){ const H = A[ah].map(L); const c = k => H.findIndex(h => h.startsWith(k));
-    const m = {home: c('hometown'), lake: c('home lake'), tech: c('favorite tech'), bait: c('favorite bait'), boat: c('boat'), since: c('fishing since'), bio: c('bio'), photo: c('photo')};
+    const m = {home: c('hometown'), lake: c('home lake'), tech: c('favorite tech'), bait: c('favorite bait'), boat: c('boat'), photo: c('photo')};
     for (let i = ah + 1; i < A.length; i++){ const r = A[i]; if (blank(r[0])) continue; const b = {};
       for (const k in m) if (m[k] >= 0 && !blank(r[m[k]])) b[k] = r[m[k]];
       C.bios[L(r[0])] = b; } }
@@ -1263,7 +1295,7 @@ function parseClub(wb){
 const DEFAULT_PHOTOS = [
   ['blast-off.jpg', 'Blast-off'], ['sunrise-front-deck.jpg', 'Sunrise from the front deck'], ['tyler-celli-smallmouth.jpg', 'Tyler Celli with a pair of smallmouth'],
   ['steve-clear-smallmouth.jpg', 'Steve Clear with a smallmouth'], ['ryan-crowther-smallmouth.jpg', 'Ryan Crowther doubling up on smallmouth'],
-  ['john-ramsey-largemouth.jpg', 'John Ramsey with a big largemouth'], ['dennis-fischer-smallmouth.jpg', 'Dennis Fischer with a chunky smallmouth'], ['largemouth-throwback.jpg', 'Throwback: a big west-side largemouth'], ['two-largemouth.jpg', 'A pair of largemouth'], ['smoky-morning-raft-up.jpg', 'Rafting up on a smoky morning'], ['tules-raft-up.jpg', 'Boats gathered by the tules under basalt cliffs'], ['morning-meeting.jpg', 'Morning meeting before take-off'], ['launch-lineup.jpg', 'Lining up for take-off on a smoky morning'], ['boats-gathering.jpg', 'Boats gathering before the start'], ['camp-cookout.jpg', 'Cookout at camp'], ['camp-circle.jpg', 'Hanging out at camp after a day on the water'], ['sunrise-run.jpg', 'Running at sunrise'], ['smoky-smallmouth.jpg', 'A smallmouth on a smoky day'], ['camp-dinner.jpg', 'Dinner at camp'], ['young-angler-largemouth.jpg', 'A young angler with a big largemouth'], ['bluebird-largemouth.jpg', 'Largemouth on a bluebird day'], ['tules-largemouth.jpg', 'Largemouth from the tules'], ['bonus-rainbow.jpg', 'A bonus rainbow trout'], ['bonus-walleye.jpg', 'A bonus walleye'], ['hazy-largemouth.jpg', 'Largemouth on a hazy morning'], ['raft-up-cliffs.jpg', 'Rafted up under the cliffs'], ['smallmouth-pair.jpg', 'A pair of smallmouth'], ['crankbait-largemouth.jpg', 'Largemouth on a crankbait'], ['big-sky-raft-up.jpg', 'Raft-up under a big sky'], ['sunrise-dock.jpg', 'Sunrise at the dock'], ['first-light-buddy.jpg', 'First light with a fishing buddy'], ['spring-raft-up.jpg', 'Spring raft-up'], ['heading-out.jpg', 'Heading out at first light'], ['beached-by-rocks.jpg', 'Beached by the rocks'], ['big-walleye.jpg', 'A big walleye'], ['two-big-smallmouth.jpg', 'Two big smallmouth'], ['two-anglers.jpg', 'Two club anglers at the launch'], ['trailer-meeting.jpg', 'Club meeting at the trailers'], ['grill-master.jpg', 'Grill master in the club apron'], ['culling-smallmouth.jpg', 'Culling a pair of smallmouth'], ['canyon-run.jpg', 'Running down the canyon'], ['dawn-silhouette.jpg', 'Silhouette at dawn'], ['boat-dog.jpg', 'The boat dog'], ['smallmouth-double.jpg', 'A smallmouth double'], ['thumbs-up.jpg', 'Thumbs up from the Stratos'],
+  ['john-ramsey-largemouth.jpg', 'John Ramsey with a big largemouth'], ['dennis-fischer-smallmouth.jpg', 'Dennis Fischer with a chunky smallmouth'], ['largemouth-throwback.jpg', 'Throwback: a big west-side largemouth'], ['two-largemouth.jpg', 'A pair of largemouth'], ['smoky-morning-raft-up.jpg', 'Rafting up on a smoky morning'], ['tules-raft-up.jpg', 'Boats gathered by the tules under basalt cliffs'], ['morning-meeting.jpg', 'Morning meeting before take-off'], ['launch-lineup.jpg', 'Lining up for take-off on a smoky morning'], ['boats-gathering.jpg', 'Boats gathering before the start'], ['camp-cookout.jpg', 'Cookout at camp'], ['camp-circle.jpg', 'Hanging out at camp after a day on the water'], ['sunrise-run.jpg', 'Running at sunrise'], ['smoky-smallmouth.jpg', 'A smallmouth on a smoky day'], ['camp-dinner.jpg', 'Dinner at camp'], ['young-angler-largemouth.jpg', 'A young angler with a big largemouth'], ['bluebird-largemouth.jpg', 'Largemouth on a bluebird day'], ['tules-largemouth.jpg', 'Largemouth from the tules'], ['bonus-rainbow.jpg', 'A bonus rainbow trout'], ['bonus-walleye.jpg', 'A bonus walleye'], ['hazy-largemouth.jpg', 'Largemouth on a hazy morning'], ['raft-up-cliffs.jpg', 'Rafted up under the cliffs'], ['smallmouth-pair.jpg', 'A pair of smallmouth'], ['crankbait-largemouth.jpg', 'Largemouth on a crankbait'], ['big-sky-raft-up.jpg', 'Raft-up under a big sky'], ['sunrise-dock.jpg', 'Sunrise at the dock'], ['first-light-buddy.jpg', 'First light with a fishing buddy'], ['spring-raft-up.jpg', 'Spring raft-up'], ['heading-out.jpg', 'Heading out at first light'], ['beached-by-rocks.jpg', 'Beached by the rocks'], ['big-walleye.jpg', 'A big walleye'], ['two-big-smallmouth.jpg', 'Two big smallmouth'], ['two-anglers.jpg', 'Two club anglers at the launch'], ['trailer-meeting.jpg', 'Club meeting at the trailers'], ['grill-master.jpg', 'Grill master in the club apron'], ['culling-smallmouth.jpg', 'Culling a pair of smallmouth'], ['canyon-run.jpg', 'Running down the canyon'], ['dawn-silhouette.jpg', 'Silhouette at dawn'], ['boat-dog.jpg', 'The boat dog'], ['smallmouth-double.jpg', 'A smallmouth double'], ['thumbs-up.jpg', 'Thumbs up from the Stratos'], ['fall-smallmouth.jpg', 'A fall smallmouth on a gray morning'], ['winter-largemouth.jpg', 'Winter largemouth on glassy water'],
   ['canyon-two-anglers.jpg', 'Working the bluff walls'], ['first-trophy-2023.jpg', 'First tournament, first big fish trophy'],
   ['lake-boat-pnw.jpg', 'A misty west-side morning'], ['canyon-boat.jpg', 'Casting the rocky shoreline'], ['smallmouth-rain.jpg', 'Rain gear and a good smallie']];
 function renderPhotos(){
@@ -1433,6 +1465,41 @@ function renderJoin(D){
     </div>`;
 }
 
+/* ================= most improved ================= */
+function improvedHTML(S){
+  const prev = [DATA, ...PAST.map(p => p.D)].find(x => x && x.year === S.year - 1);
+  if (!prev || !S.held.length) return '';
+  const rk = a => parseInt(String(a.rank).replace(/\D/g, ''), 10);
+  const fished = a => +a.fished > 0;
+  const before = {}; prev.aoy.filter(fished).forEach(a => { const r = rk(a); if (r) before[a.angler] = r; });
+  const list = S.aoy.filter(fished).map(a => ({a, from: before[a.angler], to: rk(a)}))
+    .filter(x => x.from && x.to && x.from > x.to).map(x => ({...x, up: x.from - x.to}))
+    .sort((x, y) => y.up - x.up || x.to - y.to).slice(0, 1);
+  if (!list.length) return '';
+  const done = S.complete;
+  return `<div class="card improved"><div class="imp-head"><svg viewBox="0 0 24 24" fill="none" stroke="#D98A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/></svg>
+    <div><h3>Most improved${done ? '' : ' so far'}</h3><span class="muted">AOY finish compared with ${prev.year}</span></div></div>
+    <div class="imp-list">${list.map((x, i) => `<div class="imp ${i === 0 ? 'top' : ''}">${avatarHTML(x.a.angler)}<div><button class="name-btn" data-angler="${esc(x.a.angler)}">${esc(x.a.angler)}</button>
+      <div class="imp-move">${ordinal(x.from)} <span aria-hidden="true">&rarr;</span><span class="sr"> to </span> <b>${ordinal(x.to)}</b> <span class="imp-up">&#9650; ${x.up}</span></div></div></div>`).join('')}</div></div>`;
+}
+
+/* ================= champion card (Past Seasons) ================= */
+function hallCardHTML(S){
+  const c = S.aoy && S.aoy[0]; if (!c) return '';
+  const maxBy = (arr, f) => arr.reduce((m, x) => f(x) > (m ? f(m) : 0) ? x : m, null);
+  const btn = n => `<button class="name-btn" data-angler="${esc(n)}">${esc(n)}</button>`;
+  const shown = (r, field, num) => { const res = r.e.results.find(x => x.angler === r.angler); const t = res && res[field] && /\d/.test(res[field]) ? wt(res[field]) : ''; return (t || fmtLb(num)).trim(); };
+  const stat = (k, r, field, num) => `<div><div class="k">${k}</div>${r ? `<div class="v num">${esc(shown(r, field, num))}</div><div class="w">${btn(r.angler)}<br>${esc(r.e.name)}</div>` : '<div class="v">—</div>'}</div>`;
+  const rows = S.held.flatMap(e => e.rows.map(r => ({...r, e})));
+  const lm = maxBy(rows.filter(r => r.species === 'LM'), r => r.bf), sm = maxBy(rows.filter(r => r.species === 'SM'), r => r.bf), bag = maxBy(rows, r => r.wt);
+  const [, s2, s3] = S.aoy;
+  const max = (+S.bestCount || 8) * (+S.ptsFirst || 25), of = ` <span class="of">/ ${max}</span>`;
+  return `<div class="card hall-card"><div class="hall-top"><span class="yr">${S.year}</span>${avatarHTML(c.angler)}
+    <div><div class="k">${S.complete ? 'Angler of the Year' : 'AOY leader'}</div>${btn(c.angler)}<div class="pts"><b class="big">${esc(c.pts)}</b>${of} AOY points</div></div></div>
+    <div class="hall-podium">${s2 ? `<div><span class="m">2nd</span>${btn(s2.angler)} <span class="muted">${esc(s2.pts)} / ${max} pts</span></div>` : ''}${s3 ? `<div><span class="m">3rd</span>${btn(s3.angler)} <span class="muted">${esc(s3.pts)} / ${max} pts</span></div>` : ''}</div>
+    <div class="hall-stats">${stat('Big largemouth', lm, 'bigfish', lm && lm.bf)}${stat('Big smallmouth', sm, 'bigfish', sm && sm.bf)}${stat('Heaviest bag', bag, 'weight', bag && bag.wt)}</div></div>`;
+}
+
 /* ================= archive ================= */
 let archYear = null, archEv = null;
 function renderArchive(){
@@ -1457,10 +1524,8 @@ function renderArchive(){
   if (!archEv || !evs.find(e => e.tab === archEv)) archEv = evs.length ? evs[0].tab : null;
   const ev = evs.find(e => e.tab === archEv);
   $('#arch-body').innerHTML = `
-    ${champ ? `<div class="leader-banner">
-      <svg class="trophy" viewBox="0 0 24 24" fill="none" stroke="#D98A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
-      <div><div style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#CFD9D3">${S.year} Angler of the Year</div><b>${esc(champ.angler)}</b></div>
-      <div class="meta"><div>AOY points<strong>${esc(champ.pts)}</strong></div>${bf.w ? `<div>Season big fish<strong>${esc(wt(bf.w))} · ${esc(bf.who)}</strong></div>` : ''}${bb.w ? `<div>Big bag<strong>${esc(wt(bb.w))} · ${esc(bb.who)}</strong></div>` : ''}</div></div>` : ''}
+    ${champ ? `<div class="hall-one">${hallCardHTML(S)}</div>` : ''}
+    ${improvedHTML(S)}
     <div class="arch-sub" id="arch-standings"><h3>${S.complete ? 'Final standings' : 'Standings'}</h3><span class="muted" style="font-size:14px">Best ${esc(S.bestCount ?? 8)} days count. <s class="drop">Crossed-out</s> days were dropped.</span><span style="margin-left:auto">${shareBtn('season-' + S.year + '-aoy', S.year + ' AOY Standings')}</span></div>
     <div class="card table-wrap"><table><thead><tr><th class="sticky-col">Rank</th><th class="sticky-col" style="left:54px">Angler</th><th class="r">AOY Pts</th><th class="r">Back</th>
       ${S.evCols.map(c => `<th class="c" title="${esc(c.name)}">${esc(String(c.name).replace(/^.*?#\s*(\d+)$/, '#$1'))}</th>`).join('')}
@@ -1479,8 +1544,10 @@ function layoutForSeason(D){
     document.querySelectorAll(`a[href="#${id}"]`).forEach(a => a.hidden = pre);
   });
   const rec = $('#records'), arc = $('#archive');
-  if (pre){ $('#schedule').after(rec, arc); rec.classList.add('band-start'); }
-  else { $('#anglers').before(rec, arc); rec.classList.remove('band-start'); }
+  // Photos sit between this season's sections and the club's history.
+  if (pre){ $('#schedule').after(rec, arc); }
+  else { $('#anglers').before(rec, arc); }
+  rec.before($('#gallery'));
 }
 /* Phones: tell people when a table scrolls sideways. */
 function markScrollers(){
